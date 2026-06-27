@@ -1,0 +1,14 @@
+# Production-style profile: run with --spring.profiles.active=postgres
+# Expects a PostgreSQL instance reachable at the URL below.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/insurance}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER:insurance}
+    password: ${DB_PASSWORD:insurance}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect

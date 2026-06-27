@@ -1,0 +1,61 @@
+type Query {
+    "A single policy's current state (from the read model)."
+    policy(id: ID!): Policy
+    "All policies."
+    policies: [Policy!]!
+    "A single claim."
+    claim(id: ID!): Claim
+    "All claims belonging to a policy."
+    claimsByPolicy(policyId: ID!): [Claim!]!
+    "The raw, append-only event stream for a policy — the source of truth."
+    policyEvents(policyId: ID!): [DomainEvent!]!
+}
+
+type Mutation {
+    purchasePolicy(input: PurchasePolicyInput!): Policy!
+    submitClaim(input: SubmitClaimInput!): Claim!
+    approveClaim(claimId: ID!, approvedAmount: Float!): Claim!
+    rejectClaim(claimId: ID!, reason: String!): Claim!
+}
+
+type Policy {
+    id: ID!
+    holderName: String!
+    plan: String!
+    monthlyPremium: Float!
+    coverageLimit: Float!
+    totalClaimed: Float!
+    remainingCoverage: Float!
+    status: String!
+    claims: [Claim!]!
+}
+
+type Claim {
+    id: ID!
+    policyId: ID!
+    amount: Float!
+    description: String!
+    status: String!
+    approvedAmount: Float
+    decisionReason: String
+}
+
+type DomainEvent {
+    sequence: Int!
+    type: String!
+    payload: String!
+    occurredAt: String!
+}
+
+input PurchasePolicyInput {
+    holderName: String!
+    plan: String!
+    monthlyPremium: Float!
+    coverageLimit: Float!
+}
+
+input SubmitClaimInput {
+    policyId: ID!
+    amount: Float!
+    description: String!
+}
